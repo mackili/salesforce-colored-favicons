@@ -14,11 +14,14 @@
 	"content_scripts": [
 		{
 			"matches": [
-				"*://*.mozilla.org/*"
+				"https://*.lightning.force.com/*",
+				"https://*.my.salesforce.com/*",
+				"https://*.my.salesforce-setup.com/*"
 			],
 			"js": [
 				"content_script.js"
-			]
+			],
+			"run_at": "document_start"
 		}
 	],
 	"browser_action": {
@@ -37,5 +40,25 @@
 	},
 	"options_ui": {
 		"page": "options/index.html"
-	}
+	},
+	"permissions": [
+		"storage"
+	],
+	"host_permissions": [
+		"https://*.lightning.force.com/*",
+		"https://*.my.salesforce.com/*",
+		"https://*.my.salesforce-setup.com/*"
+	],
+	"web_accessible_resources": [
+		{
+			"resources": [
+				"assets/base-favicon.svg"
+			],
+			"matches": [
+				"https://*.lightning.force.com/*",
+				"https://*.my.salesforce.com/*",
+				"https://*.my.salesforce-setup.com/*"
+			]
+		}
+	]
 }
