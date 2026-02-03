@@ -1,15 +1,10 @@
 {
-	"manifest_version": 2,
+	"manifest_version": 3,
 	"name": "Salesforce Colored Favicons",
 	"description": "Colors Salesforce favicons based on custom domain / org hostname.",
 	"version": "0.0.1",
 	"icons": {
-		"64": "icons/icon.png"
-	},
-	"background": {
-		"scripts": [
-			"background_script.js"
-		]
+		"64": "icons/extension-favicon.svg"
 	},
 	"content_scripts": [
 		{
@@ -19,25 +14,12 @@
 				"https://*.my.salesforce-setup.com/*"
 			],
 			"js": [
+				"src/functions.js",
 				"content_script.js"
 			],
 			"run_at": "document_start"
 		}
 	],
-	"browser_action": {
-		"default_icon": {
-			"64": "icons/icon.png"
-		},
-		"default_popup": "browserAction/index.html",
-		"default_title": "Salesforce Colored Favicons"
-	},
-	"page_action": {
-		"default_icon": {
-			"64": "icons/icon.png"
-		},
-		"default_popup": "pageAction/index.html",
-		"default_title": "Salesforce Colored Favicons"
-	},
 	"options_ui": {
 		"page": "options/index.html"
 	},
@@ -52,7 +34,9 @@
 	"web_accessible_resources": [
 		{
 			"resources": [
-				"assets/base-favicon.svg"
+				"assets/base-favicon.svg",
+				"assets/sandbox-favicon.svg",
+				"assets/scratch-favicon.svg"
 			],
 			"matches": [
 				"https://*.lightning.force.com/*",

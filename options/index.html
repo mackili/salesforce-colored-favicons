@@ -2,10 +2,83 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link href="style.css" rel="stylesheet" />
+		<title>Salesforce Colored Favicons – Options</title>
 	</head>
 	<body>
-		<h1 id="myHeading">My OPtions</h1>
+		<header class="header">
+			<h1>Salesforce Colored Favicons</h1>
+			<p class="sub">
+				Override colors per Salesforce custom domain (optional). If no
+				override exists, a stable color is generated automatically.
+			</p>
+		</header>
+
+		<main class="card">
+			<section class="row">
+				<label class="label" for="domain">Domain key</label>
+				<input
+					id="domain"
+					class="input"
+					type="text"
+					placeholder="e.g. mydomain or mydomain--sandbox"
+					autocomplete="off"
+				/>
+			</section>
+			<section class="row">
+				<label class="label" for="color">Color</label>
+				<div class="colorRow">
+					<input
+						id="color"
+						class="input"
+						type="text"
+						placeholder="#ff8800"
+						autocomplete="off"
+					/>
+					<input
+						id="colorPicker"
+						class="picker"
+						type="color"
+						value="#2d8cff"
+					/>
+				</div>
+				<p class="hint">Use a hex color like <code>#3aa3ff</code>.</p>
+			</section>
+
+			<section class="actions">
+				<button id="save" class="btn primary" type="button">
+					Save override
+				</button>
+				<button id="clear" class="btn" type="button">
+					Clear all overrides
+				</button>
+				<span id="status" class="status" aria-live="polite"></span>
+			</section>
+
+			<hr class="divider" />
+
+			<section>
+				<h2 class="h2">Current overrides</h2>
+				<div class="tableWrap">
+					<table class="table" aria-label="Domain color overrides">
+						<thead>
+							<tr>
+								<th scope="col">Org key</th>
+								<th scope="col">Color</th>
+								<th scope="col">Hex</th>
+								<th scope="col"></th>
+							</tr>
+						</thead>
+						<tbody id="overridesBody"></tbody>
+					</table>
+					<p id="overridesEmpty" class="empty" hidden>
+						No overrides yet.
+					</p>
+				</div>
+			</section>
+		</main>
+
 		<script src="script.js"></script>
 	</body>
 </html>
